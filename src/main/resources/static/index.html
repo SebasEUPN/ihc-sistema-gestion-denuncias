@@ -2,6 +2,22 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8">
+<!-- Google Analytics 4 (Sistema de gestión) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-P3QMMJ11H9"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-P3QMMJ11H9');
+  // Registra en Analytics cada pantalla interna como una "página" vista
+  function registrarVista(id, titulo) {
+    gtag('event', 'page_view', {
+      page_title: titulo || id,
+      page_location: location.origin + '/' + id,
+      page_path: '/' + id
+    });
+  }
+</script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Sistema de Gestión y Seguimiento de Denuncias PNP y Fiscalía">
   <title>Prototipo IHC (fines didácticos) · Sistema de gestión de denuncias</title>
@@ -403,7 +419,7 @@
   
   <script src="js/icons.js?v=11"></script> <!-- 1. Iconos SVG -->
   <script src="js/api.js?v=11"></script>   <!-- 2. Comunicación con el backend Spring Boot -->
-  <script src="js/app.js?v=11"></script>   <!-- 3. Lógica de las pantallas -->
+  <script src="js/app.js?v=12"></script>   <!-- 3. Lógica de las pantallas -->
   <script src="js/modulos.js?v=11"></script> <!-- 4. Documentos, detalles, seguimiento fiscal y reportes -->
   <script src="js/copias.js?v=11"></script>  <!-- 5. Copias de seguridad del administrador -->
   <script src="js/inactividad.js?v=11"></script> <!-- 6. Control de denuncias sin actividad -->
