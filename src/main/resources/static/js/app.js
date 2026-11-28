@@ -66,7 +66,7 @@ async function cargarSeguro(ruta) { try { return await API.get(ruta); } catch (e
    Pantallas de acceso: inicio de sesión, recuperación y cambio de contraseña
    --------------------------------------------------------------------- */
 
-function showAuthScreen(id) { $$(".auth-screen").forEach(s => s.classList.add("hidden")); $("#" + id).classList.remove("hidden"); }
+function showAuthScreen(id) { $$(".auth-screen").forEach(s => s.classList.add("hidden")); $("#" + id).classList.remove("hidden"); if (typeof registrarVista === "function") registrarVista(id); }
 $$("[data-screen]").forEach(b => b.addEventListener("click", () => showAuthScreen(b.dataset.screen)));
 $$("[data-toggle]").forEach(b => b.addEventListener("click", () => { const input = $("#" + b.dataset.toggle); input.type = input.type === "password" ? "text" : "password"; }));
 
@@ -203,7 +203,8 @@ function goPage(page) {
   if (page === "detail" && !state.selectedId) page = "denuncias";
   state.page = page; closeSessionMenu(); closeNotifications();
   const names = { dashboard: state.role === "admin" ? "Panel del Administrador" : state.role === "fiscal" ? "Panel del Fiscal" : "Panel del Funcionario Policial", denuncias: state.role === "fiscal" ? "Carpetas fiscales" : "Denuncias registradas", detail: "Detalle de denuncia", tracking: state.role === "policia" ? "Actuaciones policiales" : "Actuaciones", reports: state.role === "policia" ? "Informes a Fiscalía" : "Reportes", users: "Usuarios y perfiles", settings: "Configuración", profile: "Mi perfil", chat: state.role === "admin" ? "Chat de soporte" : state.role === "fiscal" ? "Chat con funcionario policial" : "Chat institucional", documents: "Documentos y evidencias", fiscalTracking: "Seguimiento de Fiscalía", schedule: "Programación de actividades", diligences: "Diligencias", provisions: "Disposiciones fiscales", help: "Ayuda y glosario", functions: "Funcionarios", registerFunction: "Registrar funcionario", roles: "Roles y permisos", activity: "Registros de actividades", backup: "Copias de seguridad" };
-  $("#pageTitle").textContent = names[page] || "Panel principal"; $("#breadcrumbCurrent").textContent = names[page] || "Inicio";
+  $("#pageTitle").textContent = names[page] || "Panel principal";
+  if (typeof registrarVista === "function") registrarVista(page, names[page]); // Google Analytics $("#breadcrumbCurrent").textContent = names[page] || "Inicio";
   $$(".page").forEach(p => p.classList.add("hidden")); $("#" + page + "Page").classList.remove("hidden");
   $$(".nav-item").forEach(b => b.classList.toggle("active", b.dataset.page === page));
   if (page === "detail") renderDetail();
