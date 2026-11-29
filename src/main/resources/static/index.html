@@ -2,31 +2,17 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8">
-<!-- Google Analytics 4 (Sistema de gestión) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-P3QMMJ11H9"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-P3QMMJ11H9');
-  // Registra en Analytics cada pantalla interna como una "página" vista
-  function registrarVista(id, titulo) {
-    gtag('event', 'page_view', {
-      page_title: titulo || id,
-      page_location: location.origin + '/' + id,
-      page_path: '/' + id
-    });
-  }
-</script>
+<!-- Google Analytics 4 (Sistema de gestión): pantallas, clics y acciones, sin datos personales (js/analitica.js) -->
+<script src="js/analitica.js?v=12" data-ga="G-P3QMMJ11H9"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Sistema de Gestión y Seguimiento de Denuncias PNP y Fiscalía">
   <title>Prototipo IHC (fines didácticos) · Sistema de gestión de denuncias</title>
   <!-- Hoja de estilos (src/main/resources/static/css/styles.css) -->
-  <link rel="stylesheet" href="css/styles.css?v=11">
-  <link rel="stylesheet" href="css/tour.css?v=11">
+  <link rel="stylesheet" href="css/styles.css?v=12">
+  <link rel="stylesheet" href="css/tour.css?v=12">
 </head>
 <body>
-<div role="note" style="background:#FFF4CC;color:#5c4400;border-bottom:1px solid #e0c96b;font:600 13px/1.4 system-ui,Segoe UI,Arial,sans-serif;text-align:center;padding:6px 12px">Prototipo académico IHC con fines didácticos (sistema de gestión de denuncias). No es un sitio oficial de la PNP ni del Ministerio Público; los datos son ficticios.</div>
+<div role="note" style="background:#FFF4CC;color:#5c4400;border-bottom:1px solid #e0c96b;font:600 13px/1.4 system-ui,Segoe UI,Arial,sans-serif;text-align:center;padding:6px 12px">Prototipo académico IHC con fines didácticos (sistema de gestión de denuncias). No es un sitio oficial de la PNP ni del Ministerio Público; los datos son ficticios. El uso de la página se mide de forma anónima con Google Analytics con fines académicos.</div>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
   <!-- ACCESO COMPARTIDO: el funcionario selecciona su institución y usa sus propias credenciales -->
@@ -417,14 +403,14 @@
 
   <!-- Scripts (src/main/resources/static/js): el orden importa -->
   
-  <script src="js/icons.js?v=11"></script> <!-- 1. Iconos SVG -->
-  <script src="js/api.js?v=11"></script>   <!-- 2. Comunicación con el backend Spring Boot -->
+  <script src="js/icons.js?v=12"></script> <!-- 1. Iconos SVG -->
+  <script src="js/api.js?v=12"></script>   <!-- 2. Comunicación con el backend Spring Boot -->
   <script src="js/app.js?v=12"></script>   <!-- 3. Lógica de las pantallas -->
-  <script src="js/modulos.js?v=11"></script> <!-- 4. Documentos, detalles, seguimiento fiscal y reportes -->
-  <script src="js/copias.js?v=11"></script>  <!-- 5. Copias de seguridad del administrador -->
-  <script src="js/inactividad.js?v=11"></script> <!-- 6. Control de denuncias sin actividad -->
-  <script src="js/avance.js?v=11"></script> <!-- 7. Avance de casos por policía y fiscal -->
-  <script src="js/tour.js?v=11"></script> <!-- 8. Motor del tour guiado -->
-  <script src="js/tutorial.js?v=11"></script> <!-- 9. Tutorial de cada perfil -->
+  <script src="js/modulos.js?v=12"></script> <!-- 4. Documentos, detalles, seguimiento fiscal y reportes -->
+  <script src="js/copias.js?v=12"></script>  <!-- 5. Copias de seguridad del administrador -->
+  <script src="js/inactividad.js?v=12"></script> <!-- 6. Control de denuncias sin actividad -->
+  <script src="js/avance.js?v=12"></script> <!-- 7. Avance de casos por policía y fiscal -->
+  <script src="js/tour.js?v=12"></script> <!-- 8. Motor del tour guiado -->
+  <script src="js/tutorial.js?v=12"></script> <!-- 9. Tutorial de cada perfil -->
 </body>
 </html>

@@ -6,14 +6,19 @@
    - Teclado: → o Enter avanza, ← retrocede, Esc sale.
    Uso:  Tour.iniciar(pasos, { alTerminar(completo) {} })
          Tour.confirmar("¿Pregunta?") -> Promise<boolean>
-   Cada paso: { el, titulo, texto, antes }
+   Cada paso: { el, titulo, texto, antes, ga }
      el     selector, elemento, lista de selectores o función (sin "el" la tarjeta va al centro)
      antes  función opcional que se ejecuta antes de mostrar el paso
+     ga     nombre del paso para Google Analytics (si el título lleva datos personales)
+   Avisa con los eventos del documento "tour:inicio", "tour:paso" y "tour:fin".
    Si el elemento de un paso no existe o no se ve, ese paso se omite.
    Este archivo es igual en el portal ciudadano y en el sistema de gestión.
    --------------------------------------------------------------------- */
 const Tour = (() => {
   let pasos = [], actual = 0, opciones = {}, capa, foco, tarjeta, activo = false, elActual = null, focoPrevio = null;
+
+  // Avisa al resto de la página (por ejemplo a js/analitica.js) de lo que pasa en el tutorial
+  const avisar = (nombre, detalle) => document.dispatchEvent(new CustomEvent(nombre, { detail: detalle }));
 
   function crear() {
     if (capa) return;
@@ -80,6 +85,7 @@ const Tour = (() => {
     document.addEventListener("keydown", teclas, true);
     window.addEventListener("resize", ubicar);
     window.addEventListener("scroll", ubicar, true);
+    avisar("tour:inicio", { total: pasos.length, origen: opc.origen || "" });
     ir(1);
   }
 
@@ -95,6 +101,7 @@ const Tour = (() => {
     if (n >= pasos.length) return terminar(true);
     if (n < 0) return;
     actual = n;
+    avisar("tour:paso", { paso: actual + 1, titulo: pasos[actual].ga || pasos[actual].titulo || "" });
     mostrar();
   }
 
@@ -175,6 +182,7 @@ const Tour = (() => {
     [capa, foco, tarjeta].forEach(x => x.remove());
     capa = foco = tarjeta = null;
     if (focoPrevio && focoPrevio.focus) focoPrevio.focus({ preventScroll: true });
+    if (!silencioso) avisar("tour:fin", { completo, paso: actual + 1, total: pasos.length });
     if (!silencioso && opciones.alTerminar) opciones.alTerminar(completo);
   }
 

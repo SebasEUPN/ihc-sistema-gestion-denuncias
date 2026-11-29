@@ -86,6 +86,7 @@ jobs:
           pip install -q playwright
           python .github/scripts/capturas.py resultados/$ESCENARIO/capturas 2>&1 | tail -20
           python .github/scripts/tour.py resultados/$ESCENARIO/tour 2>&1 | tail -60
+          python .github/scripts/analitica.py resultados/$ESCENARIO/analitica 2>&1 | tail -40
       - name: Registros
         if: always()
         run: |

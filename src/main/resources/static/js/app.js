@@ -77,8 +77,12 @@ $("#loginForm").addEventListener("submit", async e => {
   if (!codigo || !password) return toast("Completa tu código y contraseña.");
   try {
     const usuario = await API.post("/auth/login", { codigo, password, rol: $("#role").value });
+    if (typeof registrarEvento === "function") registrarEvento("inicio_sesion", { perfil: $("#role").value, resultado: "correcto" });
     await iniciarAplicacion(usuario);
-  } catch (error) { toast(error.message); }
+  } catch (error) {
+    if (typeof registrarEvento === "function") registrarEvento("inicio_sesion", { perfil: $("#role").value, resultado: "rechazado" });
+    toast(error.message);
+  }
 });
 
 // Recuperación de contraseña, paso 1: verificar identidad con código, perfil y DNI
@@ -117,6 +121,7 @@ function requestLogout() { closeSessionMenu(); $("#logoutConfirmModal").classLis
 function cancelLogout() { $("#logoutConfirmModal").classList.add("hidden"); }
 async function confirmLogout() {
   $("#logoutConfirmModal").classList.add("hidden");
+  if (typeof registrarEvento === "function") { registrarEvento("cierre_sesion", { perfil: state.role }); registrarPerfil(null); }
   try { await API.post("/auth/logout"); } catch (error) { /* aunque falle, se vuelve al acceso */ }
   mostrarAcceso();
 }
@@ -152,6 +157,7 @@ document.addEventListener("keydown", e => { if (e.key === "Escape") { closeSessi
 // Guarda al usuario, carga sus datos desde el backend y muestra el panel
 async function iniciarAplicacion(usuario) {
   state.user = usuario; state.role = usuario.rol; state.code = usuario.codigo; state.name = usuario.nombreCompleto;
+  if (typeof registrarPerfil === "function") registrarPerfil(state.role); // perfil en Google Analytics (sin datos personales)
   await cargarDatos();
   state.selectedChat = conversaciones[0]?.id ?? null;
   openApp();
@@ -204,7 +210,8 @@ function goPage(page) {
   state.page = page; closeSessionMenu(); closeNotifications();
   const names = { dashboard: state.role === "admin" ? "Panel del Administrador" : state.role === "fiscal" ? "Panel del Fiscal" : "Panel del Funcionario Policial", denuncias: state.role === "fiscal" ? "Carpetas fiscales" : "Denuncias registradas", detail: "Detalle de denuncia", tracking: state.role === "policia" ? "Actuaciones policiales" : "Actuaciones", reports: state.role === "policia" ? "Informes a Fiscalía" : "Reportes", users: "Usuarios y perfiles", settings: "Configuración", profile: "Mi perfil", chat: state.role === "admin" ? "Chat de soporte" : state.role === "fiscal" ? "Chat con funcionario policial" : "Chat institucional", documents: "Documentos y evidencias", fiscalTracking: "Seguimiento de Fiscalía", schedule: "Programación de actividades", diligences: "Diligencias", provisions: "Disposiciones fiscales", help: "Ayuda y glosario", functions: "Funcionarios", registerFunction: "Registrar funcionario", roles: "Roles y permisos", activity: "Registros de actividades", backup: "Copias de seguridad" };
   $("#pageTitle").textContent = names[page] || "Panel principal";
-  if (typeof registrarVista === "function") registrarVista(page, names[page]); // Google Analytics $("#breadcrumbCurrent").textContent = names[page] || "Inicio";
+  $("#breadcrumbCurrent").textContent = names[page] || "Inicio";
+  if (typeof registrarVista === "function") registrarVista(page, names[page]); // Google Analytics (js/analitica.js)
   $$(".page").forEach(p => p.classList.add("hidden")); $("#" + page + "Page").classList.remove("hidden");
   $$(".nav-item").forEach(b => b.classList.toggle("active", b.dataset.page === page));
   if (page === "detail") renderDetail();

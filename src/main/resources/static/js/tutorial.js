@@ -41,7 +41,7 @@ function pasosTutorial() {
   const inicio = () => { if (state.page !== "dashboard") goPage("dashboard"); };
   const pasos = [
     {
-      antes: inicio,
+      antes: inicio, ga: "Bienvenida",
       titulo: `¡Hola${nombre ? ", " + escapeHtml(nombre) : ""}! Bienvenido al Sistema de gestión de denuncias`,
       texto: `Este recorrido rápido te muestra las partes principales de la pantalla para tu perfil de <b>${escapeHtml(p.role.toLowerCase())}</b>. Puedes avanzar, retroceder o salir cuando quieras (también con las flechas del teclado y Esc).`
     },
@@ -68,16 +68,16 @@ function pasosTutorial() {
   return pasos;
 }
 
-function iniciarTutorial() {
+function iniciarTutorial(origen = "boton") {
   // Durante el tour se cierran los menús desplegables que pudieran tapar los elementos
   try { closeSessionMenu(); closeNotifications(); } catch (_) { /* menús ya cerrados */ }
-  Tour.iniciar(pasosTutorial(), { alTerminar: () => Tour.marcarVisto(claveTutorial()) });
+  Tour.iniciar(pasosTutorial(), { origen, alTerminar: () => Tour.marcarVisto(claveTutorial()) });
 }
 
 // Primera vez que el funcionario entra: el tutorial se abre solo
 function tutorialAlIngresar() {
   if (!state.code || Tour.visto(claveTutorial())) return;
-  setTimeout(() => { if (state.user && !Tour.activo) iniciarTutorial(); }, 700);
+  setTimeout(() => { if (state.user && !Tour.activo) iniciarTutorial("automatico"); }, 700);
 }
 
 document.getElementById("tutorialBtn")?.addEventListener("click", async () => {
