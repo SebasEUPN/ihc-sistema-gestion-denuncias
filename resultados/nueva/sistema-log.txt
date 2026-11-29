@@ -1,23 +1,23 @@
  :: Spring Boot ::                (v3.5.7)
 
-2026-11-28T15:43:34.997-05:00  INFO 3634 --- [sistema-denuncias] [           main] c.p.d.SistemaDenunciasApplication        : Starting SistemaDenunciasApplication v1.0.0 using Java 17.0.21.1 with PID 3634 (/home/runner/work/ihc-sistema-gestion-denuncias/ihc-sistema-gestion-denuncias/target/sistema-denuncias-1.0.0.jar started by runner in /home/runner/work/ihc-sistema-gestion-denuncias/ihc-sistema-gestion-denuncias)
-2026-11-28T15:43:35.000-05:00  INFO 3634 --- [sistema-denuncias] [           main] c.p.d.SistemaDenunciasApplication        : No active profile set, falling back to 1 default profile: "default"
-2026-11-28T15:43:35.926-05:00  INFO 3634 --- [sistema-denuncias] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
-2026-11-28T15:43:36.066-05:00  INFO 3634 --- [sistema-denuncias] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 127 ms. Found 14 JPA repository interfaces.
-2026-11-28T15:43:36.930-05:00  INFO 3634 --- [sistema-denuncias] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 8080 (http)
-2026-11-28T15:43:36.963-05:00  INFO 3634 --- [sistema-denuncias] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
-2026-11-28T15:43:36.964-05:00  INFO 3634 --- [sistema-denuncias] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.48]
-2026-11-28T15:43:36.998-05:00  INFO 3634 --- [sistema-denuncias] [           main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
-2026-11-28T15:43:37.000-05:00  INFO 3634 --- [sistema-denuncias] [           main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 1937 ms
-2026-11-28T15:43:37.179-05:00  WARN 3634 --- [sistema-denuncias] [           main] com.zaxxer.hikari.HikariConfig           : HikariPool-1 - idleTimeout is close to or more than maxLifetime, disabling it.
-2026-11-28T15:43:37.180-05:00  INFO 3634 --- [sistema-denuncias] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
-2026-11-28T15:43:37.692-05:00  INFO 3634 --- [sistema-denuncias] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@3a1f2a1
-2026-11-28T15:43:37.694-05:00  INFO 3634 --- [sistema-denuncias] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
-2026-11-28T15:43:37.928-05:00  INFO 3634 --- [sistema-denuncias] [           main] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
-2026-11-28T15:43:38.001-05:00  INFO 3634 --- [sistema-denuncias] [           main] org.hibernate.Version                    : HHH000412: Hibernate ORM core version 6.6.33.Final
-2026-11-28T15:43:38.046-05:00  INFO 3634 --- [sistema-denuncias] [           main] o.h.c.internal.RegionFactoryInitiator    : HHH000026: Second-level cache disabled
-2026-11-28T15:43:38.405-05:00  INFO 3634 --- [sistema-denuncias] [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
-2026-11-28T15:43:38.517-05:00  INFO 3634 --- [sistema-denuncias] [           main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+2026-11-29T18:52:18.637-05:00  INFO 3129 --- [sistema-denuncias] [           main] c.p.d.SistemaDenunciasApplication        : Starting SistemaDenunciasApplication v1.0.0 using Java 17.0.21.1 with PID 3129 (/home/runner/work/ihc-sistema-gestion-denuncias/ihc-sistema-gestion-denuncias/target/sistema-denuncias-1.0.0.jar started by runner in /home/runner/work/ihc-sistema-gestion-denuncias/ihc-sistema-gestion-denuncias)
+2026-11-29T18:52:18.643-05:00  INFO 3129 --- [sistema-denuncias] [           main] c.p.d.SistemaDenunciasApplication        : No active profile set, falling back to 1 default profile: "default"
+2026-11-29T18:52:19.806-05:00  INFO 3129 --- [sistema-denuncias] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-11-29T18:52:19.899-05:00  INFO 3129 --- [sistema-denuncias] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 83 ms. Found 14 JPA repository interfaces.
+2026-11-29T18:52:20.671-05:00  INFO 3129 --- [sistema-denuncias] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 8080 (http)
+2026-11-29T18:52:20.703-05:00  INFO 3129 --- [sistema-denuncias] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-11-29T18:52:20.703-05:00  INFO 3129 --- [sistema-denuncias] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.48]
+2026-11-29T18:52:20.731-05:00  INFO 3129 --- [sistema-denuncias] [           main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2026-11-29T18:52:20.732-05:00  INFO 3129 --- [sistema-denuncias] [           main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 1969 ms
+2026-11-29T18:52:20.881-05:00  WARN 3129 --- [sistema-denuncias] [           main] com.zaxxer.hikari.HikariConfig           : HikariPool-1 - idleTimeout is close to or more than maxLifetime, disabling it.
+2026-11-29T18:52:20.882-05:00  INFO 3129 --- [sistema-denuncias] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-11-29T18:52:21.440-05:00  INFO 3129 --- [sistema-denuncias] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@dd3f8aa
+2026-11-29T18:52:21.441-05:00  INFO 3129 --- [sistema-denuncias] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-11-29T18:52:21.612-05:00  INFO 3129 --- [sistema-denuncias] [           main] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-11-29T18:52:21.670-05:00  INFO 3129 --- [sistema-denuncias] [           main] org.hibernate.Version                    : HHH000412: Hibernate ORM core version 6.6.33.Final
+2026-11-29T18:52:21.712-05:00  INFO 3129 --- [sistema-denuncias] [           main] o.h.c.internal.RegionFactoryInitiator    : HHH000026: Second-level cache disabled
+2026-11-29T18:52:22.091-05:00  INFO 3129 --- [sistema-denuncias] [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-11-29T18:52:22.208-05:00  INFO 3129 --- [sistema-denuncias] [           main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
 	Database JDBC URL [Connecting through datasource 'HikariDataSource (HikariPool-1)']
 	Database driver: undefined/unknown
 	Database version: 18.7
@@ -25,16 +25,16 @@
 	Isolation level: undefined/unknown
 	Minimum pool size: undefined/unknown
 	Maximum pool size: undefined/unknown
-2026-11-28T15:43:39.738-05:00  INFO 3634 --- [sistema-denuncias] [           main] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
-2026-11-28T15:43:39.742-05:00  INFO 3634 --- [sistema-denuncias] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
-2026-11-28T15:43:40.178-05:00  INFO 3634 --- [sistema-denuncias] [           main] o.s.d.j.r.query.QueryEnhancerFactory     : Hibernate is in classpath; If applicable, HQL parser will be used.
-2026-11-28T15:43:41.619-05:00  INFO 3634 --- [sistema-denuncias] [           main] o.s.b.a.w.s.WelcomePageHandlerMapping    : Adding welcome page: class path resource [static/index.html]
-2026-11-28T15:43:41.912-05:00  INFO 3634 --- [sistema-denuncias] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 8080 (http) with context path '/'
-2026-11-28T15:43:41.926-05:00  INFO 3634 --- [sistema-denuncias] [           main] c.p.d.SistemaDenunciasApplication        : Started SistemaDenunciasApplication in 7.529 seconds (process running for 8.162)
-2026-11-28T15:43:42.565-05:00  INFO 3634 --- [sistema-denuncias] [           main] c.p.denuncias.config.ImportacionExcel    : Importando las 500 denuncias del Excel...
-2026-11-28T15:43:42.720-05:00  INFO 3634 --- [sistema-denuncias] [           main] c.p.denuncias.config.ImportacionExcel    : Importación terminada: 520 denuncias en total.
-2026-11-28T15:43:42.880-05:00  INFO 3634 --- [sistema-denuncias] [           main] c.p.d.config.UsuariosAdicionales         : Usuarios de demostración adicionales creados: 27
-2026-11-28T15:43:42.925-05:00  INFO 3634 --- [sistema-denuncias] [           main] c.p.d.config.ActividadDemostracion       : Actividad de demostración registrada en 330 de 435 denuncias activas.
-2026-11-28T15:44:03.105-05:00  INFO 3634 --- [sistema-denuncias] [nio-8080-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
-2026-11-28T15:44:03.105-05:00  INFO 3634 --- [sistema-denuncias] [nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
-2026-11-28T15:44:03.107-05:00  INFO 3634 --- [sistema-denuncias] [nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 2 ms
+2026-11-29T18:52:23.486-05:00  INFO 3129 --- [sistema-denuncias] [           main] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-11-29T18:52:23.489-05:00  INFO 3129 --- [sistema-denuncias] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-11-29T18:52:23.861-05:00  INFO 3129 --- [sistema-denuncias] [           main] o.s.d.j.r.query.QueryEnhancerFactory     : Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-11-29T18:52:25.079-05:00  INFO 3129 --- [sistema-denuncias] [           main] o.s.b.a.w.s.WelcomePageHandlerMapping    : Adding welcome page: class path resource [static/index.html]
+2026-11-29T18:52:25.385-05:00  INFO 3129 --- [sistema-denuncias] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 8080 (http) with context path '/'
+2026-11-29T18:52:25.399-05:00  INFO 3129 --- [sistema-denuncias] [           main] c.p.d.SistemaDenunciasApplication        : Started SistemaDenunciasApplication in 7.399 seconds (process running for 7.977)
+2026-11-29T18:52:26.060-05:00  INFO 3129 --- [sistema-denuncias] [           main] c.p.denuncias.config.ImportacionExcel    : Importando las 500 denuncias del Excel...
+2026-11-29T18:52:26.200-05:00  INFO 3129 --- [sistema-denuncias] [           main] c.p.denuncias.config.ImportacionExcel    : Importación terminada: 520 denuncias en total.
+2026-11-29T18:52:26.344-05:00  INFO 3129 --- [sistema-denuncias] [           main] c.p.d.config.UsuariosAdicionales         : Usuarios de demostración adicionales creados: 27
+2026-11-29T18:52:26.381-05:00  INFO 3129 --- [sistema-denuncias] [           main] c.p.d.config.ActividadDemostracion       : Actividad de demostración registrada en 330 de 435 denuncias activas.
+2026-11-29T18:52:46.635-05:00  INFO 3129 --- [sistema-denuncias] [nio-8080-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-11-29T18:52:46.636-05:00  INFO 3129 --- [sistema-denuncias] [nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-11-29T18:52:46.637-05:00  INFO 3129 --- [sistema-denuncias] [nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 1 ms
