@@ -75,7 +75,8 @@
     const aria = el.getAttribute("aria-label") || el.getAttribute("title");
     if (el.closest(REGISTRO)) {
       const fila = el.closest(REGISTRO);
-      const tipo = fila.matches("tr") ? "fila de tabla" : (fila.className.split(" ")[0] || "registro").replace(/-/g, " ");
+      const tipo = fila.matches("[data-detail], [data-codigo], .case-option, .case-card") ? "denuncia"
+        : fila.matches("tr") ? "fila de tabla" : (fila.className.split(" ")[0] || "registro").replace(/-/g, " ");
       return (aria ? limpiar(aria, 40) + " · " : "") + tipo;
     }
     if (el.matches("input[type=checkbox], input[type=radio]")) {
@@ -84,11 +85,18 @@
     return el.innerText || aria || el.value || el.id || el.tagName.toLowerCase();
   }
 
+  // Zonas comunes sin id propio
+  const ZONAS = [[".access-bar, .tools", "barra_accesibilidad"], [".tour-tarjeta", "tutorial"], [".topbar", "barra_superior"],
+    [".sidebar", "menu_lateral"], [".navwrap, header", "cabecera"], ["footer", "pie_de_pagina"]];
+
   function zona(el) {
-    // Zona de la pantalla: el id del contenedor más cercano (nombres del código, sin datos de personas)
+    // Zona de la pantalla: el contenedor con id más cercano (nombres del código, sin datos
+    // de personas) o, si antes aparece una zona común sin id, el nombre de esa zona
     let z = el.parentElement;
     while (z && z !== document.body) {
       if (z.id && !/^(app|appView|authView|main)$/i.test(z.id)) return z.id;
+      const comun = ZONAS.find(([sel]) => z.matches(sel));
+      if (comun) return comun[1];
       z = z.parentElement;
     }
     return "pagina";

@@ -68,7 +68,8 @@ async def main():
         ok("tutorial: automático y saltado en el paso 3", fin and fin[0].get("resultado") == "saltado" and fin[0].get("paso") == 3 and any(p.get("origen") == "automatico" for n, p in ev if n == "tutorial_inicio"), fin)
         ok("tutorial: el paso de bienvenida no lleva el nombre", any(p.get("titulo_paso") == "Bienvenida" for n, p in ev if n == "tutorial_paso"))
         ok("clic en menú con destino", any(p.get("destino") == "reports" and p.get("zona") == "mainNav" for n, p in ev if n == "clic"))
-        ok("clic en la fila de una denuncia sin su contenido", any("fila de tabla" in str(p.get("elemento")) for n, p in ev if n == "clic"))
+        ok("clic en una denuncia sin su código", any(str(p.get("elemento")).endswith("· denuncia") for n, p in ev if n == "clic"))
+        ok("zona de accesibilidad", any(p.get("elemento") == "A+" and p.get("zona") == "barra_accesibilidad" for n, p in ev if n == "clic"))
         ok("modo de color", any(p.get("modo") == "dark" for n, p in ev if n == "modo_color"))
         ok("formulario de acceso: solo su nombre", [p.get("formulario") for n, p in ev if n == "formulario_enviado"][:1] == ["loginForm"])
         presentes = [x for x in PROHIBIDO if x.lower() in crudo.lower()]
