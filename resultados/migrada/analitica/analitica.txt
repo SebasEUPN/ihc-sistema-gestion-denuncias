@@ -1,0 +1,53 @@
+== Sistema de gestión
+  [OK] no carga el script de Google en localhost
+  [OK] configuración sin vista automática
+  policía: 26 eventos -> clic x8, page_view x6, tutorial_paso x3, formulario_enviado x2, inicio_sesion x2, seleccion x1, tutorial_inicio x1, tutorial_fin x1, modo_color x1, cierre_sesion x1
+  recorrido de pantallas: /loginScreen → /dashboard → /denuncias → /detail → /reports → /loginScreen
+  clics: Iniciar sesión → [loginForm] | Iniciar sesión → [loginForm] | Denuncias registradas [mainNav] | Abrir [código] · action icon [caseRows] | Informes a Fiscalía [mainNav] | A+ [pagina] | Cerrar sesión [pagina] | Confirmar [logoutConfirmModal]
+  [OK] evento page_view
+  [OK] evento clic
+  [OK] evento formulario_enviado
+  [OK] evento inicio_sesion
+  [OK] evento tutorial_inicio
+  [OK] evento tutorial_paso
+  [OK] evento tutorial_fin
+  [OK] evento modo_color
+  [OK] evento cierre_sesion
+  [OK] pantalla /loginScreen
+  [OK] pantalla /dashboard
+  [OK] pantalla /denuncias
+  [OK] pantalla /detail
+  [OK] pantalla /reports
+  [OK] sin vistas repetidas seguidas = ['/loginScreen', '/dashboard', '/denuncias', '/detail', '/reports', '/loginScreen']
+  [OK] inicio de sesión rechazado y correcto
+  [OK] perfil del usuario (sin identidad)
+  [OK] tutorial: automático y saltado en el paso 3 = [{'pantalla': 'dashboard', 'resultado': 'saltado', 'paso': 3, 'pasos': 21}]
+  [OK] tutorial: el paso de bienvenida no lleva el nombre
+  [OK] clic en menú con destino
+  [FALLA] clic en la fila de una denuncia sin su contenido
+  [OK] modo de color
+  [OK] formulario de acceso: solo su nombre
+  [OK] ningún dato personal enviado = []
+  administrador: 13 eventos -> page_view x4, clic x4, seleccion x2, formulario_enviado x2, inicio_sesion x1
+  recorrido de pantallas: /loginScreen → /dashboard → /reports → /backup
+  clics: Iniciar sesión → [loginForm] | Reportes [mainNav] | Consultar [reportFilterForm] | Copias de seguridad [mainNav]
+  [OK] filtro elegido (por vencer)
+  [OK] consulta del reporte
+  [OK] perfil administrador
+  [OK] ningún dato personal enviado = []
+== Portal ciudadano
+  [OK] no carga el script de Google en localhost
+  ciudadano: 33 eventos -> clic x7, page_view x5, tutorial_inicio x4, tutorial_paso x4, tutorial_fin x4, formulario_enviado x4, consulta_codigo x2, verificar_pin x2, salir_consulta x1
+  recorrido de pantallas: /home → /verify → /result → /cases → /home
+  clics: Consultar → [lookupForm] | Consultar → [lookupForm] | Verificar → [pinForm] | Verificar → [pinForm] | Pericias [evidenceSection] | ← Ver historial de denuncias [result] | Salir [pagina]
+  [OK] pantalla /home
+  [OK] pantalla /verify
+  [OK] pantalla /result
+  [OK] pantalla /cases
+  [OK] consulta: no encontrada y encontrada
+  [OK] PIN: rechazado y correcto
+  [OK] salir de la consulta
+  [OK] tutorial saltado con Esc
+  [OK] títulos de pantalla legibles
+  [OK] ningún dato personal enviado (ni código ni PIN) = []
+== RESULTADO ANALYTICS: 1 fallas
