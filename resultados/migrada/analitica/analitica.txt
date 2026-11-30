@@ -3,7 +3,7 @@
   [OK] configuración sin vista automática
   policía: 26 eventos -> clic x8, page_view x6, tutorial_paso x3, formulario_enviado x2, inicio_sesion x2, seleccion x1, tutorial_inicio x1, tutorial_fin x1, modo_color x1, cierre_sesion x1
   recorrido de pantallas: /loginScreen → /dashboard → /denuncias → /detail → /reports → /loginScreen
-  clics: Iniciar sesión → [loginForm] | Iniciar sesión → [loginForm] | Denuncias registradas [mainNav] | Abrir [código] · action icon [caseRows] | Informes a Fiscalía [mainNav] | A+ [pagina] | Cerrar sesión [pagina] | Confirmar [logoutConfirmModal]
+  clics: Iniciar sesión → [loginForm] | Iniciar sesión → [loginForm] | Denuncias registradas [mainNav] | Abrir [código] · denuncia [caseRows] | Informes a Fiscalía [mainNav] | A+ [barra_accesibilidad] | Cerrar sesión [menu_lateral] | Confirmar [logoutConfirmModal]
   [OK] evento page_view
   [OK] evento clic
   [OK] evento formulario_enviado
@@ -24,7 +24,8 @@
   [OK] tutorial: automático y saltado en el paso 3 = [{'pantalla': 'dashboard', 'resultado': 'saltado', 'paso': 3, 'pasos': 21}]
   [OK] tutorial: el paso de bienvenida no lleva el nombre
   [OK] clic en menú con destino
-  [FALLA] clic en la fila de una denuncia sin su contenido
+  [OK] clic en una denuncia sin su código
+  [OK] zona de accesibilidad
   [OK] modo de color
   [OK] formulario de acceso: solo su nombre
   [OK] ningún dato personal enviado = []
@@ -39,7 +40,7 @@
   [OK] no carga el script de Google en localhost
   ciudadano: 33 eventos -> clic x7, page_view x5, tutorial_inicio x4, tutorial_paso x4, tutorial_fin x4, formulario_enviado x4, consulta_codigo x2, verificar_pin x2, salir_consulta x1
   recorrido de pantallas: /home → /verify → /result → /cases → /home
-  clics: Consultar → [lookupForm] | Consultar → [lookupForm] | Verificar → [pinForm] | Verificar → [pinForm] | Pericias [evidenceSection] | ← Ver historial de denuncias [result] | Salir [pagina]
+  clics: Consultar → [lookupForm] | Consultar → [lookupForm] | Verificar → [pinForm] | Verificar → [pinForm] | Pericias [evidenceSection] | ← Ver historial de denuncias [result] | Salir [barra_accesibilidad]
   [OK] pantalla /home
   [OK] pantalla /verify
   [OK] pantalla /result
@@ -50,4 +51,4 @@
   [OK] tutorial saltado con Esc
   [OK] títulos de pantalla legibles
   [OK] ningún dato personal enviado (ni código ni PIN) = []
-== RESULTADO ANALYTICS: 1 fallas
+== RESULTADO ANALYTICS: 0 fallas
